@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Link preview card (1200x630), rendered into og.png</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body { display: grid; grid-template-columns: 640px 1fr; }
+  .cartao-texto { padding: 50px 0 40px 62px; display: flex; flex-direction: column; justify-content: center; gap: 14px; position: relative; z-index: 2; }
+  .cartao-texto .sobretitulo { margin: 0; text-align: left; font-size: 17px; }
+  .cartao-texto h1 { font-size: 41px; text-align: left; margin: 0; max-width: none; line-height: 1.1; }
+  .cartao-texto .lema { margin: 4px 0 0; text-align: left; font-size: 25px; color: var(--nanquim); }
+  .cartao-texto .lema::before, .cartao-texto .lema::after { display: none; }
+  .cartao-texto .lema em { color: var(--vermelho); }
+  .cartao-autores { margin: 8px 0 0; font-size: 19px; color: var(--sepia); }
+  .cartao-marca { display: flex; align-items: center; gap: 10px; font-variant: small-caps; letter-spacing: 0.06em; margin-top: 8px; font-size: 20px; }
+  .moldura { position: absolute; inset: 14px; border: 1px solid var(--regua); outline: 1px solid var(--regua); outline-offset: -6px; pointer-events: none; z-index: 3; }
+  .palco-og { position: relative; }
+  #selo { position: absolute; left: 10px; top: 45px; width: 540px; height: 540px; }
+  .zero { position: absolute; left: 10px; top: 45px; width: 540px; height: 540px; display: grid; place-content: center; justify-items: center; color: var(--pq); text-align: center; }
+  .zero b { font-size: 64px; font-weight: 600; line-height: 1; }
+  .zero span { margin-top: 4px; font-size: 13.5px; font-style: italic; max-width: 7.4em; line-height: 1.15; }
+</style>
+</head>
+<body>
+<div class="moldura"></div>
+<div class="cartao-texto">
+  <p class="sobretitulo">SBSeg 2026 &middot; WTICG</p>
+  <h1>CryptoCensus: Cryptographic Posture and Post-Quantum Readiness of Docker&nbsp;Hub</h1>
+  <p class="lema">The libraries are ready. <em>Not one key is post-quantum.</em></p>
+  <p class="cartao-autores">Cristhian Kapelinski, Diego Kreutz</p>
+  <p class="cartao-marca"><img src="assets/logos/marca.png" alt="" width="34" height="34"> CryptoCensus</p>
+</div>
+<div class="palco-og">
+  <canvas id="selo" width="1080" height="1080"></canvas>
+  <div class="zero"><b>0</b><span>post-quantum keys or certificates</span></div>
+</div>
+<script type="module">
+  // the seal of the opening figure, frozen mid-sweep: 11,962 dots, 801 of them brass, an empty ring in the middle
+  const N = 11962, NOURO = 801, S = 1080, GOLDEN = Math.PI * (3 - Math.sqrt(5));
+  const semente = (n) => { let a = n >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  const cv = document.getElementById('selo'), ctx = cv.getContext('2d');
+  const c = S / 2, R = S / 2 - 86, h = R * 0.36;
+  const area = Math.PI * (R * R - h * h) / N, r = Math.sqrt(area) * 0.37;
+  const xs = [], ys = [];
+  for (let i = 0; i < N; i++) { const rr = Math.sqrt(h * h + (R * R - h * h) * (i + 0.5) / N), a = i * GOLDEN; xs.push(c + rr * Math.cos(a)); ys.push(c + rr * Math.sin(a)); }
+  const rnd = semente(2026), idx = Array.from({ length: N }, (_, i) => i);
+  for (let i = 0; i < NOURO; i++) { const j = i + Math.floor(rnd() * (N - i)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  // rim
+  ctx.strokeStyle = 'rgba(17, 38, 77, 0.32)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(c, c, R + 14, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.arc(c, c, R + 23, 0, 7); ctx.stroke();
+  ctx.beginPath();
+  for (let k = 0; k < 120; k++) { const a = k * Math.PI / 60, len = k % 10 === 0 ? 18 : (k % 5 === 0 ? 12 : 7); ctx.moveTo(c + (R + 25) * Math.cos(a), c + (R + 25) * Math.sin(a)); ctx.lineTo(c + (R + 25 + len) * Math.cos(a), c + (R + 25 + len) * Math.sin(a)); }
+  ctx.stroke();
+  // dots
+  ctx.fillStyle = 'rgba(17, 38, 77, 0.86)'; ctx.beginPath();
+  for (let i = 0; i < N; i++) { ctx.moveTo(xs[i] + r, ys[i]); ctx.arc(xs[i], ys[i], r, 0, 6.2832); }
+  ctx.fill();
+  ctx.fillStyle = 'rgba(185, 134, 44, 1)'; ctx.beginPath();
+  for (let k = 0; k < NOURO; k++) { const i = idx[k]; ctx.moveTo(xs[i] + r * 1.55, ys[i]); ctx.arc(xs[i], ys[i], r * 1.55, 0, 6.2832); }
+  ctx.fill();
+  // radar, frozen at about four o'clock
+  const a = -Math.PI / 2 + 0.34 * 2 * Math.PI, trilha = Math.PI * 0.42, f = trilha / (2 * Math.PI);
+  const g = ctx.createConicGradient(a - trilha, c, c);
+  g.addColorStop(0, 'rgba(23, 112, 90, 0)'); g.addColorStop(f, 'rgba(23, 112, 90, 0.34)'); g.addColorStop(Math.min(0.999, f + 0.001), 'rgba(23, 112, 90, 0)'); g.addColorStop(1, 'rgba(23, 112, 90, 0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(c, c, R + 8, 0, 6.2832); ctx.arc(c, c, h - 14, 0, 6.2832, true); ctx.fill('evenodd');
+  ctx.strokeStyle = 'rgba(23, 112, 90, 0.9)'; ctx.lineWidth = 3.2;
+  ctx.beginPath(); ctx.moveTo(c + (h - 14) * Math.cos(a), c + (h - 14) * Math.sin(a)); ctx.lineTo(c + (R + 12) * Math.cos(a), c + (R + 12) * Math.sin(a)); ctx.stroke();
+  // the empty ring
+  ctx.strokeStyle = 'rgba(23, 112, 90, 0.95)'; ctx.lineWidth = 4; ctx.setLineDash([14, 12]);
+  ctx.beginPath(); ctx.arc(c, c, h - 14, 0, 6.2832); ctx.stroke();
+</script>
+</body>
+</html>

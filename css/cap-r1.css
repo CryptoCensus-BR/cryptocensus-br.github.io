@@ -1,0 +1,20 @@
+/* Result 1: the total and two chips above the field of locks. */
+.r1-cab { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: 14px; }
+.r1-total { display: grid; gap: 0.1em; }
+.r1-n { font-weight: 600; font-size: clamp(2.3rem, 2.4vw + 1.1rem, 3.9rem); line-height: 1; color: var(--nanquim); letter-spacing: -0.01em; }
+.r1-total span { font-size: 0.9rem; font-style: italic; color: var(--sepia); }
+.r1-chips { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.r1-chip { display: inline-flex; align-items: baseline; gap: 0.45em; font-size: 0.95rem; }
+.r1-chip b { font-size: 1.9rem; font-weight: 600; line-height: 1; }
+.r1-chip i { align-self: center; flex: none; width: 0.85rem; height: 0.85rem; border-radius: 3px; }
+.r1-c-vuln b { color: var(--vermelho); }
+.r1-c-vuln i { background: var(--vermelho); }
+.r1-c-pq b { color: var(--pq); }
+.r1-c-pq i { border: 2px dashed var(--pq); }
+.r1-chip span { color: var(--sepia); }
+
+.r1-placa { padding: 0; }
+.r1-placa canvas { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.r1-esq { position: absolute; right: 14px; top: -1.1em; z-index: 3; }
+.r1-origem { position: absolute; transform: translateX(-50%); width: 6.2em; text-align: center; font-size: 0.72rem; font-style: italic; line-height: 1.12; color: var(--sepia); pointer-events: none; }
+.cc-b-estreito .r1-origem { display: none; }
