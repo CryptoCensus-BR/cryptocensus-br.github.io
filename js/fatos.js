@@ -9,7 +9,7 @@ window.FATOS = {
     doi: '10.5753/sbseg_estendido.2026.29735',
     url: 'https://doi.org/10.5753/sbseg_estendido.2026.29735',
     code: 'https://github.com/CristhianKapelinski/cryptocensus',
-    page: 'https://cristhiankapelinski.github.io/cryptocensus-page/',
+    page: 'https://cryptocensus-br.github.io/',
     bibtex: String.raw`@inproceedings{kapelinski2026cryptocensus,
   author    = {Cristhian Kapelinski and Diego Kreutz},
   title     = {CryptoCensus: Cryptographic Posture and Post-Quantum Readiness of Docker Hub},
