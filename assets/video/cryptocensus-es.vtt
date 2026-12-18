@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.598 --> 00:00:05.163
+CryptoCensus, la postura criptográfica y la preparación poscuántica de Docker Hub.
+
+00:00:06.942 --> 00:00:11.627
+801 imágenes de Docker Hub traen bibliotecas con soporte poscuántico.
+
+00:00:12.205 --> 00:00:16.204
+Aun así, ninguna clave ni certificado encontrado es poscuántico.
+
+00:00:17.452 --> 00:00:22.390
+El NIST propone abandonar RSA y las curvas elípticas después de 2035,
+
+00:00:22.416 --> 00:00:26.524
+y el tráfico grabado hoy podrá descifrarse con una computadora cuántica.
+
+00:00:27.770 --> 00:00:30.580
+Cada repositorio tuvo la misma probabilidad.
+
+00:00:31.158 --> 00:00:38.162
+Fueron 11.962 imágenes y 4.211.380 claves y certificados.
+
+00:00:39.408 --> 00:00:43.841
+Todos son vulnerables a una computadora cuántica, y ninguno es poscuántico.
+
+00:00:44.418 --> 00:00:47.842
+La biblioteca aparece en cerca de una imagen de cada quince.
+
+00:00:49.078 --> 00:00:51.612
+La criptografía clásica también es débil.
+
+00:00:52.189 --> 00:00:58.593
+El 43% de los certificados fuera de las carpetas de confianza usa firmas SHA-1 o MD5,
+
+00:00:59.160 --> 00:01:03.256
+y 36 claves privadas operativas se repiten entre imágenes.
+
+00:01:04.484 --> 00:01:07.390
+Una biblioteca instalada no completa la migración.
+
+00:01:07.968 --> 00:01:12.713
+Hay que configurar el protocolo, tener claves poscuánticas y probar la negociación.

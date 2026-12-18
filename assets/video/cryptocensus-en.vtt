@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.139
+CryptoCensus, Cryptographic Posture and Post-Quantum Readiness of Docker Hub
+
+00:00:06.152 --> 00:00:11.047
+801 Docker Hub images ship libraries that support post-quantum cryptography.
+
+00:00:11.151 --> 00:00:15.017
+Even so, none of the keys and certificates we found is post-quantum.
+
+00:00:15.774 --> 00:00:20.804
+NIST proposes retiring RSA and elliptic curves after 2035,
+
+00:00:20.884 --> 00:00:24.578
+and traffic recorded today could be decrypted by a quantum computer.
+
+00:00:25.324 --> 00:00:28.405
+Every repository had the same chance of being drawn.
+
+00:00:28.509 --> 00:00:35.769
+That gave 11,962 images and 4,211,380 keys and certificates.
+
+00:00:36.506 --> 00:00:40.629
+All of them are vulnerable to a quantum computer, and none is post-quantum.
+
+00:00:40.733 --> 00:00:43.532
+The library shows up in about one image in fifteen.
+
+00:00:44.280 --> 00:00:46.466
+Classical cryptography is weak too.
+
+00:00:46.571 --> 00:00:53.054
+43% of the certificates outside the trust stores use SHA-1 or MD5 signatures,
+
+00:00:53.054 --> 00:00:56.698
+and 36 operational private keys repeat across images.
+
+00:00:57.454 --> 00:01:00.437
+An installed library does not complete the migration.
+
+00:01:00.541 --> 00:01:05.203
+You must configure the protocol, have post-quantum keys, and test the negotiation.
